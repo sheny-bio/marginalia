@@ -142,11 +142,16 @@ export class TranslationPopup {
     });
 
     // 引用按钮点击
-    quoteBtn.addEventListener("click", () => {
-      this.chatPanel.addQuote(selectedText);
-      quoteBtn.textContent = getString("quote-added");
-      quoteBtn.style.color = "#D4AF37";
+    quoteBtn.addEventListener("click", async () => {
       quoteBtn.disabled = true;
+      const added = await this.chatPanel
+        .addQuote(selectedText)
+        .catch((error) => {
+          ztoolkit.log("Error adding quote:", error);
+          return false;
+        });
+      quoteBtn.textContent = getString(added ? "quote-added" : "quote-error");
+      quoteBtn.style.color = added ? "#D4AF37" : "#DC2626";
       quoteBtn.style.cursor = "default";
       setTimeout(() => {
         quoteBtn.textContent = getString("quote-button");

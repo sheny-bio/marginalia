@@ -51,6 +51,7 @@ translate-button = Translate
 translate-loading = Translating...
 translate-error = Translation failed
 quote-button = Quote
+quote-error = Could not add quote
 quote-added = Quoted
 pref-test-connection-label = Test Connection
 pref-test-connection-testing = Testing...

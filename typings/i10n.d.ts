@@ -78,6 +78,7 @@ export type FluentMessageId =
   | 'prefs-title'
   | 'quote-added'
   | 'quote-button'
+  | 'quote-error'
   | 'startup-begin'
   | 'startup-finish'
   | 'tabpanel-lib-tab-label'

@@ -51,6 +51,7 @@ translate-button = 翻译
 translate-loading = 翻译中...
 translate-error = 翻译失败
 quote-button = 引用
+quote-error = 引用失败
 quote-added = 已引用
 pref-test-connection-label = 测试连接
 pref-test-connection-testing = 测试中...

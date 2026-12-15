@@ -13,33 +13,17 @@ interface StoredMessage {
 }
 
 export class ChatPanel {
-  private currentItemID: number | null = null;
-  private apiClient: APIClient | null = null;
-  private lastAPIConfig: { url: string; apiKey: string; model: string } | null =
-    null;
-  private storageManager: StorageManager;
-  private settingsManager: SettingsManager;
-  private messages: StoredMessage[] = [];
-  private currentItem: any = null;
-  private quotes: string[] = [];
-  private linkedCollection: { id: number; name: string } | null = null;
-  private chatUI: ChatUI;
-  private contextBuilder: ContextBuilder;
-  private _abortController: AbortController | null = null;
-  private _pagedContentCache: string | null = null;
+  private paneID: string | false = false;
+  private sessions = new WeakMap<HTMLElement, ChatSession>();
 
   constructor(
-    storageManager: StorageManager,
-    settingsManager: SettingsManager,
-  ) {
-    this.storageManager = storageManager;
-    this.settingsManager = settingsManager;
-    this.chatUI = new ChatUI();
-    this.contextBuilder = new ContextBuilder();
-  }
+    private storageManager: StorageManager,
+    private settingsManager: SettingsManager,
+  ) {}
 
   async register() {
-    Zotero.ItemPaneManager.registerSection({
+    if (this.paneID) return;
+    this.paneID = Zotero.ItemPaneManager.registerSection({
       paneID: "marginalia-chat",
       pluginID: addon.data.config.addonID,
       header: {
@@ -51,124 +35,139 @@ export class ChatPanel {
         icon: `chrome://${addon.data.config.addonRef}/content/icons/favicon.svg`,
       },
       onRender: ({ body, item }) => {
-        body.style.cssText = `
-          display: flex;
-          flex-direction: column;
-          overflow: hidden;
-          height: 100%;
-        `;
-
-        if (!body.querySelector("#marginalia-container")) {
-          this.chatUI.buildLayout(body, {
-            onSend: () => this.sendMessage(),
-            onAbort: () => {
-              this._abortController?.abort();
-            },
-            onExport: () =>
-              chatActions.exportAsMarkdown(
-                { messages: this.messages, currentItem: this.currentItem },
-                (msg) => this.chatUI.showToast(msg),
-              ),
-            onClear: () =>
-              chatActions.showClearConfirmDialog(
-                this.chatUI.getContainer()!,
-                () => this.clearHistory(),
-              ),
-            onSaveAsNote: () =>
-              chatActions.showSaveAsNoteDialog(
-                this.chatUI.getContainer()!,
-                {
-                  messages: this.messages,
-                  currentItem: this.currentItem,
-                  currentItemID: this.currentItemID,
-                  apiClient: this.apiClient,
-                  settingsManager: this.settingsManager,
-                },
-                (msg) => this.chatUI.showToast(msg),
-              ),
-            onLibraryBtnClick: (anchorEl) => {
-              const libraryID = this.currentItem
-                ? this.currentItem.libraryID
-                : Zotero.Libraries.userLibraryID;
-              const collections = Zotero.Collections.getByLibrary(
-                libraryID,
-                true,
-              );
-              this.chatUI.showCollectionPicker(anchorEl, collections, (col) => {
-                this.linkedCollection = { id: col.id, name: col.name };
-                this.chatUI.renderLinkedCollection(this.linkedCollection);
-              });
-            },
-            onSuggestionClick: (text) => {
-              const input = this.chatUI.getInput();
-              if (input) input.value = text;
-              this.sendMessage();
-            },
-            onQuoteRemove: (index) => {
-              this.quotes.splice(index, 1);
-              this.chatUI.renderQuotes(this.quotes);
-            },
-            onLinkedCollectionRemove: () => {
-              this.linkedCollection = null;
-              this.chatUI.renderLinkedCollection(null);
-            },
-            onCopyText: async (text) => {
-              const doc = this.chatUI.getContainer()?.ownerDocument;
-              if (doc) {
-                await chatActions.copyToClipboard(text, doc, (msg) =>
-                  this.chatUI.showToast(msg),
-                );
-              }
-            },
-          });
+        // 文献库和每个阅读器都有独立的面板，不能共用输入框和引文。
+        let session = this.sessions.get(body);
+        if (!session) {
+          session = new ChatSession(this.storageManager, this.settingsManager);
+          session.buildLayout(body);
+          this.sessions.set(body, session);
         }
-        this.onItemChange(item);
+        session.onItemChange(item);
       },
     });
   }
 
-  private async onItemChange(item: any) {
-    if (item) {
-      this.currentItemID = item.id;
-      this.currentItem = item;
-      this.quotes = [];
-      this._pagedContentCache = null;
-      this.chatUI.renderQuotes([]);
-      await this.loadMessages();
-    }
+  async addQuote(text: string) {
+    const contextPane = ztoolkit.getGlobal("ZoteroContextPane");
+    const sidenav = contextPane?.sidenav as any;
+    if (!sidenav?.container || !this.paneID) return false;
+
+    if (sidenav._contextNotesPaneVisible)
+      sidenav._contextNotesPaneVisible = false;
+    if (contextPane.collapsed) contextPane.togglePane();
+    sidenav._collapsed = false;
+    const container = sidenav.container;
+    await container.scrollToPane(this.paneID, "instant");
+    const body = container.querySelector(
+      "#marginalia-container",
+    )?.parentElement;
+    const session = this.sessions.get(body);
+    if (!session) return false;
+    session.addQuote(text);
+    return true;
+  }
+}
+
+class ChatSession {
+  private currentItemID: number | null = null;
+  private apiClient: APIClient | null = null;
+  private lastAPIConfig: { url: string; apiKey: string; model: string } | null =
+    null;
+  private messages: StoredMessage[] = [];
+  private currentItem: any = null;
+  private quotes: string[] = [];
+  private linkedCollection: { id: number; name: string } | null = null;
+  private chatUI = new ChatUI();
+  private contextBuilder = new ContextBuilder();
+  private _abortController: AbortController | null = null;
+  private _pagedContentCache: string | null = null;
+
+  constructor(
+    private storageManager: StorageManager,
+    private settingsManager: SettingsManager,
+  ) {}
+
+  buildLayout(body: HTMLDivElement) {
+    body.style.cssText = `
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 100%;
+    `;
+
+    this.chatUI.buildLayout(body, {
+      onSend: () => this.sendMessage(),
+      onAbort: () => {
+        this._abortController?.abort();
+      },
+      onExport: () =>
+        chatActions.exportAsMarkdown(
+          { messages: this.messages, currentItem: this.currentItem },
+          (msg) => this.chatUI.showToast(msg),
+        ),
+      onClear: () =>
+        chatActions.showClearConfirmDialog(this.chatUI.getContainer()!, () =>
+          this.clearHistory(),
+        ),
+      onSaveAsNote: () =>
+        chatActions.showSaveAsNoteDialog(
+          this.chatUI.getContainer()!,
+          {
+            messages: this.messages,
+            currentItem: this.currentItem,
+            currentItemID: this.currentItemID,
+            apiClient: this.apiClient,
+            settingsManager: this.settingsManager,
+          },
+          (msg) => this.chatUI.showToast(msg),
+        ),
+      onLibraryBtnClick: (anchorEl) => {
+        const libraryID = this.currentItem
+          ? this.currentItem.libraryID
+          : Zotero.Libraries.userLibraryID;
+        const collections = Zotero.Collections.getByLibrary(libraryID, true);
+        this.chatUI.showCollectionPicker(anchorEl, collections, (col) => {
+          this.linkedCollection = { id: col.id, name: col.name };
+          this.chatUI.renderLinkedCollection(this.linkedCollection);
+        });
+      },
+      onSuggestionClick: (text) => {
+        const input = this.chatUI.getInput();
+        if (input) input.value = text;
+        this.sendMessage();
+      },
+      onQuoteRemove: (index) => {
+        this.quotes.splice(index, 1);
+        this.chatUI.renderQuotes(this.quotes);
+      },
+      onLinkedCollectionRemove: () => {
+        this.linkedCollection = null;
+        this.chatUI.renderLinkedCollection(null);
+      },
+      onCopyText: async (text) => {
+        const doc = this.chatUI.getContainer()?.ownerDocument;
+        if (doc) {
+          await chatActions.copyToClipboard(text, doc, (msg) =>
+            this.chatUI.showToast(msg),
+          );
+        }
+      },
+    });
+  }
+
+  async onItemChange(item: Zotero.Item) {
+    if (!item || this.currentItemID === item.id) return;
+    this.currentItemID = item.id;
+    this.currentItem = item;
+    this.quotes = [];
+    this._pagedContentCache = null;
+    this.chatUI.renderQuotes([]);
+    await this.loadMessages();
   }
 
   addQuote(text: string) {
     this.quotes.push(text);
     this.chatUI.renderQuotes(this.quotes);
-    this.ensurePanelVisible();
-  }
-
-  private ensurePanelVisible() {
-    try {
-      const contextPane = ztoolkit.getGlobal("ZoteroContextPane");
-      if (!contextPane) return;
-
-      const splitter = contextPane.splitter;
-      if (splitter?.getAttribute("state") === "collapsed") {
-        contextPane.togglePane();
-      }
-
-      const sidenav = contextPane.sidenav as any;
-      if (!sidenav) return;
-
-      sidenav._collapsed = false;
-
-      if (sidenav.container?.scrollToPane) {
-        sidenav.container.scrollToPane("marginalia-chat", "smooth");
-      }
-
-      if (sidenav.render) {
-        sidenav.render();
-      }
-    } catch (error) {
-      ztoolkit.log("Error ensuring panel visible:", error);
-    }
   }
 
   private async sendMessage() {
