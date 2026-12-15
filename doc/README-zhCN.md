@@ -1,410 +1,48 @@
-# Zotero Plugin Template
-
-[![zotero target version](https://img.shields.io/badge/Zotero-7-green?style=flat-square&logo=zotero&logoColor=CC2936)](https://www.zotero.org)
-[![Using Zotero Plugin Template](https://img.shields.io/badge/Using-Zotero%20Plugin%20Template-blue?style=flat-square&logo=github)](https://github.com/windingwind/zotero-plugin-template)
-
-这是 [Zotero](https://www.zotero.org/) 的插件模板。
-
-[English](../README.md) | [简体中文](./README-zhCN.md) | [Français](./README-frFR.md)
-
-- 开发指南
-  - [📖 插件开发文档](https://zotero-chinese.com/plugin-dev-guide/) (中文版，尚不完善)
-  - [📖 Zotero 7 插件开发文档](https://www.zotero.org/support/dev/zotero_7_for_developers)
-- 开发工具参考
-  - [🛠️ Zotero 插件工具包](https://github.com/windingwind/zotero-plugin-toolkit) | [API 文档](https://github.com/windingwind/zotero-plugin-toolkit/blob/master/docs/zotero-plugin-toolkit.md)
-  - [🛠️ Zotero 插件开发脚手架](https://github.com/northword/zotero-plugin-scaffold)
-  - [📜 Zotero 源代码](https://github.com/zotero/zotero)
-  - [ℹ️ Zotero 类型定义](https://github.com/windingwind/zotero-types)
-  - [📌 Zotero 插件模板](https://github.com/windingwind/zotero-plugin-template) (即本仓库)
-
-> [!tip]
-> 👁 Watch 本仓库，以及时收到修复或更新的通知。
-
-## 使用此模板构建的插件
+# Marginalia · Zotero AI 论文阅读助手
 
-[![GitHub Repo stars](https://img.shields.io/github/stars/windingwind/zotero-better-notes?label=zotero-better-notes&style=flat-square)](https://github.com/windingwind/zotero-better-notes)
-[![GitHub Repo stars](https://img.shields.io/github/stars/windingwind/zotero-pdf-preview?label=zotero-pdf-preview&style=flat-square)](https://github.com/windingwind/zotero-pdf-preview)
-[![GitHub Repo stars](https://img.shields.io/github/stars/windingwind/zotero-pdf-translate?label=zotero-pdf-translate&style=flat-square)](https://github.com/windingwind/zotero-pdf-translate)
-[![GitHub Repo stars](https://img.shields.io/github/stars/windingwind/zotero-tag?label=zotero-tag&style=flat-square)](https://github.com/windingwind/zotero-tag)
-[![GitHub Repo stars](https://img.shields.io/github/stars/iShareStuff/ZoteroTheme?label=zotero-theme&style=flat-square)](https://github.com/iShareStuff/ZoteroTheme)
-[![GitHub Repo stars](https://img.shields.io/github/stars/MuiseDestiny/zotero-reference?label=zotero-reference&style=flat-square)](https://github.com/MuiseDestiny/zotero-reference)
-[![GitHub Repo stars](https://img.shields.io/github/stars/MuiseDestiny/zotero-citation?label=zotero-citation&style=flat-square)](https://github.com/MuiseDestiny/zotero-citation)
-[![GitHub Repo stars](https://img.shields.io/github/stars/MuiseDestiny/ZoteroStyle?label=zotero-style&style=flat-square)](https://github.com/MuiseDestiny/ZoteroStyle)
-[![GitHub Repo stars](https://img.shields.io/github/stars/volatile-static/Chartero?label=Chartero&style=flat-square)](https://github.com/volatile-static/Chartero)
-[![GitHub Repo stars](https://img.shields.io/github/stars/l0o0/tara?label=tara&style=flat-square)](https://github.com/l0o0/tara)
-[![GitHub Repo stars](https://img.shields.io/github/stars/redleafnew/delitemwithatt?label=delitemwithatt&style=flat-square)](https://github.com/redleafnew/delitemwithatt)
-[![GitHub Repo stars](https://img.shields.io/github/stars/redleafnew/zotero-updateifsE?label=zotero-updateifsE&style=flat-square)](https://github.com/redleafnew/zotero-updateifsE)
-[![GitHub Repo stars](https://img.shields.io/github/stars/northword/zotero-format-metadata?label=zotero-format-metadata&style=flat-square)](https://github.com/northword/zotero-format-metadata)
-[![GitHub Repo stars](https://img.shields.io/github/stars/inciteful-xyz/inciteful-zotero-plugin?label=inciteful-zotero-plugin&style=flat-square)](https://github.com/inciteful-xyz/inciteful-zotero-plugin)
-[![GitHub Repo stars](https://img.shields.io/github/stars/MuiseDestiny/zotero-gpt?label=zotero-gpt&style=flat-square)](https://github.com/MuiseDestiny/zotero-gpt)
-[![GitHub Repo stars](https://img.shields.io/github/stars/zoushucai/zotero-journalabbr?label=zotero-journalabbr&style=flat-square)](https://github.com/zoushucai/zotero-journalabbr)
-[![GitHub Repo stars](https://img.shields.io/github/stars/MuiseDestiny/zotero-figure?label=zotero-figure&style=flat-square)](https://github.com/MuiseDestiny/zotero-figure)
-[![GitHub Repo stars](https://img.shields.io/github/stars/l0o0/jasminum?label=jasminum&style=flat-square)](https://github.com/l0o0/jasminum)
-[![GitHub Repo stars](https://img.shields.io/github/stars/lifan0127/ai-research-assistant?label=ai-research-assistant&style=flat-square)](https://github.com/lifan0127/ai-research-assistant)
-[![GitHub Repo stars](https://img.shields.io/github/stars/daeh/zotero-markdb-connect?label=zotero-markdb-connect&style=flat-square)](https://github.com/daeh/zotero-markdb-connect)
+**简体中文** · [English](../README.md) · [更新日志](https://github.com/sheny-bio/marginalia/releases/latest)
 
-如果你正在使用此库，我建议你将这个标志 ([![Using Zotero Plugin Template](https://img.shields.io/badge/Using-Zotero%20Plugin%20Template-blue?style=flat-square&logo=github)](https://github.com/windingwind/zotero-plugin-template)) 放在 README 文件中：
+[![Zotero 9 和 10.0](https://img.shields.io/badge/Zotero-9%20%7C%2010.0-9E2529?style=flat-square)](https://www.zotero.org/)
+[![Zotero 中文社区 · 已收录](https://zotero-chinese.com/badges/listed.svg)](https://zotero-chinese.com/plugins/)
+[![累计下载量](https://img.shields.io/github/downloads/sheny-bio/marginalia/total?style=flat-square)](https://github.com/sheny-bio/marginalia/releases)
+[![GitHub 星标](https://img.shields.io/github/stars/sheny-bio/marginalia?style=flat-square)](https://github.com/sheny-bio/marginalia/stargazers)
 
-```md
-[![Using Zotero Plugin Template](https://img.shields.io/badge/Using-Zotero%20Plugin%20Template-blue?style=flat-square&logo=github)](https://github.com/windingwind/zotero-plugin-template)
-```
+在 Zotero 的 PDF 阅读器里选中一段话，就能查看中文翻译，或把原文带到侧边栏继续提问。读到相关研究时，还可以关联文献集合，比较不同论文的实验设计。
 
-## Features 特性
+[![下载 Marginalia 安装包](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%8F%92%E4%BB%B6-.xpi-176450?style=for-the-badge)](https://github.com/sheny-bio/marginalia/releases/latest/download/marginalia-ai-chat.xpi)
 
-- 事件驱动、函数式编程的可扩展框架；
-- 简单易用，开箱即用；
-- `src/modules/examples.ts` 中有丰富的示例，涵盖了插件中常用的大部分 API (使用 [zotero-plugin-toolkit](https://github.com/windingwind/zotero-plugin-toolkit)；
-- TypeScript 支持：
-  - 为使用 JavaScript 编写的 Zotero 源码提供全面的类型定义支持 (使用 [zotero-types](https://github.com/windingwind/zotero-types))；
-  - 全局变量和环境设置；
-- 插件开发/构建/发布工作流：
-  - ⭐自动热重载！每当修改源码时，都会自动编译并重新加载插件；
-  - 自动生成/更新插件版本、更新配置和设置环境变量 (`development`/`production`)；
-  - 自动发布到 GitHub ;
-- 集成 Prettier 和 ES Lint;
+![在 Zotero 中使用 Marginalia 划词翻译、讨论论文和关联文献库](images/demo.gif)
 
-## Examples 示例
+## 安装和配置
 
-此库提供了 [zotero-plugin-toolkit](https://github.com/windingwind/zotero-plugin-toolkit) 中 API 的示例。
+1. [下载最新版安装包](https://github.com/sheny-bio/marginalia/releases/latest/download/marginalia-ai-chat.xpi)，保留 `.xpi` 格式，无需解压。
+2. 在 Zotero 9 或 10.0.x 中打开 **工具 → 插件**，点击右上角齿轮，选择 **从文件安装插件**，打开刚下载的文件。
+3. 在 **设置 → Marginalia** 中填写 API 地址、密钥和模型名称。选择兼容 OpenAI Chat Completions 且支持工具调用的模型，点击 **测试连接**，成功后点击 **保存**。
+4. 打开带有 PDF 附件的论文，在右侧 **AI 对话** 中试着问「作者用了什么对照组？这个设计能排除哪些解释？」
 
-在 `src/examples.ts` 中搜索`@example` 查看示例。这些示例在 `src/hooks.ts` 中调用演示。
+插件免费开源，需自备 API 密钥。模型服务商可能按用量另行收费。
 
-### 基本示例 (Basic Examples)
+## 阅读时可以这样用
 
-- registerNotifier
-- registerPrefs, unregisterPrefs
+| 功能                                            | 操作和提问示例                                                                                                   |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [划词翻译](images/translate.png)                | 选中英文段落，点击 **翻译**，在原文旁查看中文译文。                                                              |
+| [引用提问](images/chat.png)                     | 分别选中方法和结果段落，依次点击 **引用**，然后问「第二段的结果能支持第一段的假设吗？」                          |
+| 解读图表                                        | 选择支持工具调用的多模态模型，在设置中勾选 **图片识别**。保持 PDF 打开，问「第 5 页图 2 的横纵轴分别代表什么？」 |
+| [跨论文比较](../image/README/1772552105911.png) | 点击 **关联文献库**，选择一个文献集合。在问题中写明两篇论文的标题，让模型比较它们的样本和研究方法。              |
+| 整理笔记                                        | 对话按论文保存，重新打开可继续阅读。支持导出 Markdown，也可以直接保存为 Zotero 子笔记，或先让 AI 生成摘要。      |
 
-### 快捷键示例 (Shortcut Keys Examples)
+在 **设置 → Marginalia** 中可以自定义系统提示词和最大历史轮数。默认每篇论文保留 20 轮对话，超过上限后会删除最早的消息，重要对话建议提前导出。
 
-- registerShortcuts
-- exampleShortcutLargerCallback
-- exampleShortcutSmallerCallback
-- exampleShortcutConflictionCallback
+## 哪些内容会发给模型？
 
-### UI 示例 (UI Examples)
+翻译时，插件会发送选中的文字、论文标题和作者。对话历史按论文保存在本地。对话时，插件会将问题、对话上下文、引文、论文基本信息和提取到的正文发送给你配置的模型服务商。当前论文正文最多取前 50,000 个字符。阅读长论文时，建议直接引用靠后的关键段落。
 
-![image](https://user-images.githubusercontent.com/33902321/211739774-cc5c2df8-5fd9-42f0-9cdf-0f2e5946d427.png)
+关联文献集合后，插件还会发送集合内的标题、作者、年份和摘要片段。即使没有关联集合，模型也可以按标题在文献库中检索其他论文并请求正文。开启图片识别后，模型还可以请求 PDF 页面截图。处理未发表材料前，请先确认服务商的数据使用政策。
 
-- registerStyleSheet(the official make-it-red example)
-- registerRightClickMenuItem
-- registerRightClickMenuPopup
-- registerWindowMenuWithSeprator
-- registerExtraColumn
-- registerExtraColumnWithCustomCell
-- registerCustomItemBoxRow
-- registerLibraryTabPanel
-- registerReaderTabPanel
+## 常见问题
 
-### 首选项面板示例 (Preference Pane Examples)
+- **读不到 PDF 正文** — 确认 PDF 已附在论文条目下、文字可以选中，并且 Zotero 已完成全文索引。
+- **连接测试通过，聊天却失败** — 连接测试只发送简单消息。论文问答还会发送工具定义和较长的上下文，请检查模型是否支持工具调用，以及输入长度是否超过限制。
 
-![image](https://user-images.githubusercontent.com/33902321/211737987-cd7c5c87-9177-4159-b975-dc67690d0490.png)
-
-- Preferences bindings
-- UI Events
-- Table
-- Locale
-
-详情参见 [`src/modules/preferenceScript.ts`](./src/modules/preferenceScript.ts)
-
-### 帮助示例 (HelperExamples)
-
-![image](https://user-images.githubusercontent.com/33902321/215119473-e7d0d0ef-6d96-437e-b989-4805ffcde6cf.png)
-
-- dialogExample
-- clipboardExample
-- filePickerExample
-- progressWindowExample
-- vtableExample(See Preference Pane Examples)
-
-### 指令行示例 (PromptExamples)
-
-Obsidian 风格的指令输入模块，它通过接受文本来运行插件，并在弹出窗口中显示可选项。
-
-使用 `Shift+P` 激活。
-
-![image](https://user-images.githubusercontent.com/33902321/215120009-e7c7ed27-33a0-44fe-b021-06c272481a92.png)
-
-- registerAlertPromptExample
-
-## 快速上手
-
-### 0 环境要求
-
-1. 安装 [beta 版 Zotero](https://www.zotero.org/support/beta_builds)
-2. 安装 [Node.js 最新 LTS 版本](https://nodejs.org/zh-cn/download) 和 [Git](https://git-scm.com/)
-
-> [!note]
-> 本指南假定你已经对 Zotero 插件的基本结构和工作原理有初步的了解。如果你还不了解，请先参考[官方文档](https://www.zotero.org/support/dev/zotero_7_for_developers) 和[官方插件样例 Make It Red](https://github.com/zotero/make-it-red)。
-
-### 1 创建你的仓库 (Create Your Repo)
-
-1. 点击 `Use this template`；
-2. 使用 `git clone` 克隆上一步生成的仓库；
-   <details >
-   <summary>💡 从 GitHub Codespace 开始</summary>
-
-   _GitHub CodeSpace_ 使你可以直接开始开发而无需在本地下载代码/IDE/依赖。
-
-   重复下列步骤，仅需三十秒即可开始构建你的第一个插件！
-   - 点击首页 `Use this template` 按钮，随后点击 `Open in codespace`，你需要登录你的 GitHub 账号。
-   - 等待 codespace 加载。
-
-   </details>
-
-3. 进入项目文件夹；
-
-### 2 配置模板和开发环境 (Config Template Settings and Enviroment)
-
-1. 修改 `./package.json` 中的设置，包括：
-
-   ```jsonc
-   {
-     "version": "", // 修改为 0.0.0
-     "description": "",
-     "config": {
-       "addonName": "", // 插件名称
-       "addonID": "", // 插件 ID【重要：防止冲突】
-       "addonRef": "", // 插件命名空间：元素前缀等
-       "addonInstance": "", // 注册在 Zotero 根下的实例名
-       "prefsPrefix": "extensions.zotero.${addonRef}", // 首选项的前缀
-     },
-     "repository": {
-       "type": "git",
-       "url": "git+https://github.com/your-github-name/repo-name.git",
-     },
-     "author": "Your Name",
-     "bugs": {
-       "url": "https://github.com/your-github-name/repo-name/issues",
-     },
-     "homepage": "https://github.com/your-github-name/repo-name#readme",
-   }
-   ```
-
-   > [!warning]
-   > 注意设置 addonID 和 addonRef 以避免冲突。
-
-   如果你需要在 GitHub 以外的地方托管你的 XPI 包，请修改 `zotero-plugin.config.ts` 中的 `updateURL` 和 `xpiDownloadLink`。
-
-2. 复制 Zotero 启动配置，填入 Zotero 可执行文件路径和 profile 路径。
-
-   > (可选项) 创建开发用 profile 目录：
-   >
-   > 此操作仅需执行一次：使用 `/path/to/zotero -p` 启动 Zotero，创建一个新的配置文件并用作开发配置文件。
-
-   ```sh
-   cp .env.example .env
-   vim .env
-   ```
-
-   如果你维护了多个插件，可以将这些内容存入系统环境变量，以避免在每个插件中都需要重复设置。
-
-3. 运行 `npm install` 以安装相关依赖
-
-   > 如果你使用 `pnpm` 作为包管理器，你需要添加 `public-hoist-pattern[]=*@types/bluebird*` 到`.npmrc`, 详情请查看 [zotero-types](https://github.com/windingwind/zotero-types?tab=readme-ov-file#usage) 的文档。
-
-   如果你使用 `npm install` 的过程中遇到了 `npm ERR! ERESOLVE unable to resolve dependency tree` ，这是由于上游依赖 typescript-eslint 导致的错误，请使用 `npm i -f` 命令进行安装。
-
-### 3 开发插件
-
-使用 `npm start` 启动开发服务器，它将：
-
-- 在开发模式下预构建插件
-- 启动 Zotero，并让其从 `build/` 中加载插件
-- 打开开发者工具（devtool）
-- 监听 `src/**` 和 `addon/**`，当文件发生修改时，重新构建插件并且重新加载
-
-#### 自动热重载
-
-厌倦了无休止的重启吗？忘掉它，拥抱热加载！
-
-1. 运行 `npm start`.
-2. 编码。(是的，就这么简单)
-
-当检测到 `src` 或 `addon` 中的文件修改时，插件将自动编译并重新加载。
-
-<details style="text-indent: 2em">
-<summary>💡 将此功能添加到现有插件的步骤</summary>
-
-请参阅：[zotero-plugin-scaffold](https://github.com/northword/zotero-plugin-scaffold)。
-
-</details>
-
-#### 调试代码
-
-你还可以：
-
-- 在 Tools->Developer->Run Javascript 中测试代码片段;
-
-- 使用 `Zotero.debug()` 调试输出。在 Help->Debug Output Logging->View Output 查看输出;
-
-- 调试 UI. Zotero 建立在 Firefox XUL 框架之上。使用 [XUL Explorer](https://udn.realityripple.com/docs/Archive/Mozilla/XUL_Explorer) 等软件调试 XUL UI.
-
-  > XUL 文档：<http://www.devdoc.net/web/developer.mozilla.org/en-US/docs/XUL.html>
-
-### 4 构建插件
-
-运行 `npm run build` 在生产模式下构建插件，构建的结果位于 `.scaffold/build/` 目录中。
-
-构建步骤文档可参阅 [zotero-plugin-scaffold](https://northword.github.io/zotero-plugin-scaffold/build.html)简单来说，可以分为以下几步：
-
-- 创建/清空 `build/`
-- 复制 `addon/**` 到 `.scaffold/build/addon/**`
-- 替换占位符：替换在 `package.json` 中定义的关键字和配置
-- 准备本地化文件以避免冲突，查看 [zotero_7_for_developers](https://www.zotero.org/support/dev/zotero_7_for_developers#avoiding_localization_conflicts) 了解更多
-  - 重命名`**/*.flt` 为 `**/${addonRef}-*.flt`
-  - 在每个消息前加上 `addonRef-`
-  - 为 FTL 消息生成类型声明文件
-- 准备首选项文件，在首选项键前添加前缀 `package.json#prefsPrefix`，并为首选项生成类型声明文件
-- 使用 ESBuild 来将 `.ts` 源码构建为 `.js`，从 `src/index.ts` 构建到`.scaffold/build/addon/content/scripts`
-- (仅在生产模式下工作) 压缩 `.scaffold/build/addon` 目录为 `.scaffold/build/*.xpi`
-- (仅在生产模式下工作) 准备 `update.json` 或 `update-beta.json`
-
-> [!note]
->
-> **Dev & prod 两者有什么区别？**
->
-> - 此环境变量存储在 `Zotero.${addonInstance}.data.env` 中，控制台输出在生产模式下被禁用。
-> - 你可以根据此变量决定用户无法查看/使用的内容。
-> - 在生产模式下，构建脚本将自动打包插件并更新 `update.json`.
-
-### 5 发布
-
-如果要构建和发布插件，运行如下指令：
-
-```shell
-# version increase, git add, commit and push
-# then on ci, npm run build, and release to GitHub
-npm run release
-```
-
-> [!note]
-> 在此模板中，发布流程被配置为在本地更新版本号、提交并推送标签，随后 GitHub Action 将重新构建插件并将 XPI 发布到 GitHub Release。
-
-#### 关于预发布
-
-该模板将 `prerelease` 定义为插件的测试版，当你在版本选择中选择 `prerelease` 版本 (版本号中带有 `-` )，构建脚本将创建一个 `update-beta.json` 给预发布版本使用，这将确保常规版本的用户不会自动更新到测试版，只有手动下载并安装了测试版的用户才能自动更新到下一个测试版。当下一个正式版本更新时，脚本将同步更新 `update.json` 和 `update-beta.json`，这将使正式版和测试版用户都可以更新到最新的正式版。
-
-> [!warning]
-> 严格来说，区分 Zotero 6 和 Zotero 7 兼容的插件版本应该通过 `update.json` 的 `addons.__addonID__.updates[]` 中分别配置 `applications.zotero.strict_min_version`，这样 Zotero 才能正确识别，详情请参阅 [Zotero 7 开发文档](https://www.zotero.org/support/dev/zotero_7_for_developers#updaterdf_updatesjson)。
-
-## Details 更多细节
-
-### 关于 Hooks(About Hooks)
-
-> 可以在 [`src/hooks.ts`](https://github.com/windingwind/zotero-plugin-template/blob/main/src/hooks.ts) 中查看更多。
-
-1. 当在 Zotero 中触发安装/启用/启动时，`bootstrap.js` > `startup` 被调用
-   - 等待 Zotero 就绪
-   - 加载 `index.js` (插件代码的主入口，从 `index.ts` 中构建)
-   - 如果是 Zotero 7 以上的版本则注册资源
-2. 主入口 `index.js` 中，插件对象被注入到 `Zotero` ，并且 `hooks.ts` > `onStartup` 被调用。
-   - 初始化插件需要的资源，包括通知监听器、首选项面板和 UI 元素。
-3. 当在 Zotero 中触发卸载/禁用时，`bootstrap.js` > `shutdown` 被调用。
-   - `events.ts` > `onShutdown` 被调用。移除 UI 元素、首选项面板或插件创建的任何内容。
-   - 移除脚本并释放资源。
-
-### 关于全局变量 (About Global Variables)
-
-> 可以在 [`src/index.ts`](https://github.com/windingwind/zotero-plugin-template/blob/main/src/index.ts)中查看更多
-
-bootstrap 插件在沙盒中运行，但沙盒中没有默认的全局变量，例如 `Zotero` 或 `window` 等我们曾在 overlay 插件环境中使用的变量。
-
-此模板将以下变量注册到全局范围：
-
-```plain
-Zotero, ZoteroPane, Zotero_Tabs, window, document, rootURI, ztoolkit, addon;
-```
-
-### 创建元素 API(Create Elements API)
-
-插件模板为 bootstrap 插件提供了一些新的 API. 我们有两个原因使用这些 API，而不是使用 `createElement/createElementNS`：
-
-- 在 bootstrap 模式下，插件必须在推出（禁用或卸载）时清理所有 UI 元素，这非常麻烦。使用 `createElement`，插件模板将维护这些元素。仅仅在退出时 `unregisterAll` .
-- Zotero 7 需要 createElement()/createElementNS() → createXULElement() 来表示其他的 XUL 元素，而 Zotero 6 并不支持 `createXULElement`. 类似于 React.createElement 的 API `createElement` 检测 namespace(xul/html/svg) 并且自动创建元素，返回元素为对应的 TypeScript 元素类型。
-
-```ts
-createElement(document, "div"); // returns HTMLDivElement
-createElement(document, "hbox"); // returns XUL.Box
-createElement(document, "button", { namespace: "xul" }); // manually set namespace. returns XUL.Button
-```
-
-### 关于 Zotero API(About Zotero API)
-
-Zotero 文档已过时且不完整，克隆 <https://github.com/zotero/zotero> 并全局搜索关键字。
-
-> ⭐[zotero-types](https://github.com/windingwind/zotero-types) 提供了最常用的 Zotero API，在默认情况下它被包含在此模板中。你的 IDE 将为大多数的 API 提供提醒。
-
-猜你需要：查找所需 API 的技巧
-
-在 `.xhtml`/`.flt` 文件中搜索 UI 标签，然后在 locale 文件中找到对应的键。，然后在 `.js`/`.jsx` 文件中搜索此键。
-
-### 目录结构 (Directory Structure)
-
-本部分展示了模板的目录结构。
-
-- 所有的 `.js/.ts` 代码都在 `./src`;
-- 插件配置文件：`./addon/manifest.json`;
-- UI 文件：`./addon/content/*.xhtml`.
-- 区域设置文件：`./addon/locale/**/*.flt`;
-- 首选项文件：`./addon/prefs.js`;
-
-```shell
-.
-|-- .github/                  # github conf
-|-- .vscode/                  # vscode conf
-|-- addon                     # static files
-|   |-- bootstrap.js
-|   |-- content
-|   |   |-- icons
-|   |   |   |-- favicon.png
-|   |   |   `-- favicon@0.5x.png
-|   |   |-- preferences.xhtml
-|   |   `-- zoteroPane.css
-|   |-- locale
-|   |   |-- en-US
-|   |   |   |-- addon.ftl
-|   |   |   |-- mainWindow.ftl
-|   |   |   `-- preferences.ftl
-|   |   `-- zh-CN
-|   |       |-- addon.ftl
-|   |       |-- mainWindow.ftl
-|   |       `-- preferences.ftl
-|   |-- manifest.json
-|   `-- prefs.js
-|-- build                         # build dir
-|-- node_modules
-|-- src                           # source code of scripts
-|   |-- addon.ts                  # base class
-|   |-- hooks.ts                  # lifecycle hooks
-|   |-- index.ts                  # main entry
-|   |-- modules                   # sub modules
-|   |   |-- examples.ts
-|   |   `-- preferenceScript.ts
-|   `-- utils                 # utilities
-|       |-- locale.ts
-|       |-- prefs.ts
-|       |-- wait.ts
-|       |-- window.ts
-|       `-- ztoolkit.ts
-|-- typings                   # ts typings
-|   `-- global.d.ts
-
-|-- .env                      # enviroment config (do not check into repo)
-|-- .env.example              # template of enviroment config, https://github.com/northword/zotero-plugin-scaffold
-|-- .gitignore                # git conf
-|-- .gitattributes            # git conf
-|-- .prettierrc               # prettier conf, https://prettier.io/
-|-- eslint.config.mjs         # eslint conf, https://eslint.org/
-|-- LICENSE
-|-- package-lock.json
-|-- package.json
-|-- tsconfig.json             # typescript conf, https://code.visualstudio.com/docs/languages/jsconfig
-|-- README.md
-`-- zotero-plugin.config.ts   # scaffold conf, https://github.com/northword/zotero-plugin-scaffold
-```
-
-## Disclaimer 免责声明
-
-在 AGPL 下使用此代码。不提供任何保证。遵守你所在地区的法律！
-
-如果你想更改许可，请通过 <wyzlshx@foxmail.com> 与我联系。
+[反馈问题](https://github.com/sheny-bio/marginalia/issues) · [AGPL-3.0-or-later 许可证](../LICENSE) · 基于 [Zotero Plugin Template](https://github.com/windingwind/zotero-plugin-template) 开发
